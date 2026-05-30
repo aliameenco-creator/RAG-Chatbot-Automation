@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureGlow Skincare — AI Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ===== Header ===== -->
+    <header class="header">
+      <div class="brand">
+        <span class="logo">🧴</span>
+        <div>
+          <h1>PureGlow Skincare</h1>
+          <p class="tagline">Your personal product assistant</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="settings-toggle" class="icon-btn" title="Generation settings">⚙️</button>
+        <button id="reset-btn" class="icon-btn" title="Reset session">↻</button>
+      </div>
+    </header>
+
+    <!-- ===== Name / Email gate ===== -->
+    <section id="gate" class="gate">
+      <div class="gate-card">
+        <h2>Welcome! 👋</h2>
+        <p>Tell us who you are and we'll help you find the perfect skincare products.</p>
+        <form id="gate-form">
+          <label>
+            Name
+            <input type="text" id="name-input" placeholder="Jane Doe" required autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input type="email" id="email-input" placeholder="jane@example.com" required autocomplete="email" />
+          </label>
+          <button type="submit" class="primary-btn">Start chatting</button>
+          <p id="gate-error" class="error-text" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Chat ===== -->
+    <section id="chat" class="chat" hidden>
+      <div id="messages" class="messages"></div>
+
+      <form id="chat-form" class="composer">
+        <input
+          type="text"
+          id="chat-input"
+          placeholder="e.g. something gentle for redness under $40"
+          autocomplete="off"
+        />
+        <button type="submit" id="send-btn" class="primary-btn">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ===== Settings / slider panel ===== -->
+  <aside id="settings-panel" class="settings-panel" hidden>
+    <div class="settings-header">
+      <h3>⚙️ Generation settings</h3>
+      <button id="settings-close" class="icon-btn">✕</button>
+    </div>
+    <p class="settings-hint">
+      Tune how Gemini writes. Try the <strong>Chaos</strong> preset and watch grounding break down.
+    </p>
+
+    <div class="presets">
+      <button class="preset-btn active" data-preset="safe">✅ Safe</button>
+      <button class="preset-btn" data-preset="chaos">🔥 Chaos</button>
+    </div>
+
+    <div class="slider">
+      <label>Temperature <span data-val="temperature">0.2</span></label>
+      <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.2" />
+    </div>
+    <div class="slider">
+      <label>Top P <span data-val="topP">0.9</span></label>
+      <input type="range" id="topP" min="0" max="1" step="0.05" value="0.9" />
+    </div>
+    <div class="slider">
+      <label>Top K <span data-val="topK">40</span></label>
+      <input type="range" id="topK" min="1" max="40" step="1" value="40" />
+    </div>
+    <div class="slider">
+      <label>Max output tokens <span data-val="maxOutputTokens">512</span></label>
+      <input type="range" id="maxOutputTokens" min="50" max="1024" step="1" value="512" />
+    </div>
+    <div class="slider">
+      <label>Frequency penalty <span data-val="frequencyPenalty">0</span></label>
+      <input type="range" id="frequencyPenalty" min="-2" max="2" step="0.1" value="0" />
+    </div>
+    <div class="slider">
+      <label>Presence penalty <span data-val="presencePenalty">0</span></label>
+      <input type="range" id="presencePenalty" min="-2" max="2" step="0.1" value="0" />
+    </div>
+
+    <a class="admin-link" href="admin.html" target="_blank">Open owner dashboard →</a>
+  </aside>
+
+  <div id="settings-backdrop" class="backdrop" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
